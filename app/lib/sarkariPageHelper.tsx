@@ -4,7 +4,6 @@ import { SARKARI_CATEGORIES } from './sarkariConstants';
 import {
   countCategorySarkariPosts,
   fetchCategorySarkariPosts,
-  fetchSarkariBadges,
   getSarkariSettings
 } from './sarkariDb';
 
@@ -38,11 +37,10 @@ export async function renderCategoryPage(
   const query = String(resolved?.q || '').trim();
   const offset = (page - 1) * PER_PAGE;
 
-  const [totalPosts, posts, settings, badges] = await Promise.all([
+  const [totalPosts, posts, settings] = await Promise.all([
     countCategorySarkariPosts(catKey, query),
     fetchCategorySarkariPosts(catKey, PER_PAGE, offset, query),
-    getSarkariSettings(),
-    fetchSarkariBadges()
+    getSarkariSettings()
   ]);
 
   const totalPages = Math.max(1, Math.ceil(totalPosts / PER_PAGE));
@@ -56,7 +54,7 @@ export async function renderCategoryPage(
       totalPages={totalPages}
       searchQuery={query}
       settings={settings}
-      badges={badges}
+      badges={[]}
       categoryCounts={{}}
     />
   );

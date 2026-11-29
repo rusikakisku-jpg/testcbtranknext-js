@@ -562,7 +562,7 @@ export default function SarkariPostDetailView({
 
       {isBlogMode ? (
         <main className="gez-blog-page-main">
-          <SarkariSubheader settings={settings} badges={badges} showBadges={true} showSearch={false} />
+          <SarkariSubheader settings={settings} badges={badges} showBadges={false} showSearch={false} />
           <div className="gez-blog-main-container">
             <div className="gez-blog-layout">
               <div className="gez-blog-content-area">
@@ -737,7 +737,7 @@ export default function SarkariPostDetailView({
         </main>
       ) : (
         <main className="container detail-page-container">
-          <SarkariSubheader settings={settings} badges={badges} showBadges={true} showSearch={false} />
+          <SarkariSubheader settings={settings} badges={badges} showBadges={false} showSearch={false} />
           <article className="post-detail-wrapper">
             <div className="detail-breadcrumb">
               <Link href="/sarkari">Home</Link> »{' '}

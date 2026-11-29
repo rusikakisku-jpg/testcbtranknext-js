@@ -38,7 +38,7 @@ export default async function SearchPage({
         badges={badges}
         searchQuery={query}
         showSearch={false}
-        showBadges={true}
+        showBadges={false}
       />
 
       <main className="container">

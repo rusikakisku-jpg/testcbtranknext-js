@@ -51,7 +51,7 @@ export default function SarkariCategoryView({
         settings={settings}
         badges={badges}
         searchQuery={searchQuery}
-        showBadges={true}
+        showBadges={false}
         showSearch={false}
       />
 
