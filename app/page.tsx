@@ -8,7 +8,6 @@ import HomeSarkariSidebar, { HomeSarkariCategoryData } from './components/HomeSa
 import { ADSENSE_CONFIG } from './config/adsense';
 import {
   fetchAllSarkariCategoryCounts,
-  fetchCategorySarkariPosts,
   getHiddenCategoriesSet,
   getSarkariSettings
 } from './lib/sarkariDb';
@@ -136,17 +135,16 @@ const HOME_SARKARI_DEFS = [
 
 async function getHomeSarkariSidebarData(): Promise<HomeSarkariCategoryData[]> {
   try {
-    const [settings, countMap, ...lists] = await Promise.all([
+    const [settings, countMap] = await Promise.all([
       getSarkariSettings(),
-      fetchAllSarkariCategoryCounts(),
-      ...HOME_SARKARI_DEFS.map((d) => fetchCategorySarkariPosts(d.slug, 12, 0, ''))
+      fetchAllSarkariCategoryCounts()
     ]);
     const hiddenSet = getHiddenCategoriesSet(settings, countMap);
     return HOME_SARKARI_DEFS
-      .map((def, idx) => ({
+      .map((def) => ({
         ...def,
         count: Number(countMap[def.slug] || 0),
-        posts: lists[idx] || []
+        posts: []
       }))
       .filter((item) => !hiddenSet.has(item.slug));
   } catch {
