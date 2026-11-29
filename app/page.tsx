@@ -4,7 +4,14 @@ export const revalidate = 60;
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { AdBanner } from './components/GoogleAdSense';
+import HomeSarkariSidebar, { HomeSarkariCategoryData } from './components/HomeSarkariSidebar';
 import { ADSENSE_CONFIG } from './config/adsense';
+import {
+  fetchAllSarkariCategoryCounts,
+  fetchCategorySarkariPosts,
+  getHiddenCategoriesSet,
+  getSarkariSettings
+} from './lib/sarkariDb';
 
 export const metadata: Metadata = {
   title: 'CBT RANK - Latest Answer Keys calculator ',
@@ -119,8 +126,43 @@ function ExamCard({ exam }: { exam: Exam }) {
   );
 }
 
+const HOME_SARKARI_DEFS = [
+  { slug: 'admit-card', title: 'Admit Card', shortTitle: 'Admit Card', route: '/admit-card', headerBg: 'linear-gradient(180deg, #0c1cae 0%, #091585 100%)' },
+  { slug: 'latest-jobs', title: 'Latest Jobs', shortTitle: 'Latest Jobs', route: '/latest-jobs', headerBg: 'linear-gradient(180deg, #ab183d 0%, #850f2d 100%)' },
+  { slug: 'answer-key', title: 'Answer Key', shortTitle: 'Answer Key', route: '/answer-key', headerBg: 'linear-gradient(180deg, #6d28d9 0%, #5b21b6 100%)' },
+  { slug: 'result', title: 'Exam Results', shortTitle: 'Results', route: '/results', headerBg: 'linear-gradient(180deg, #15803d 0%, #166534 100%)' },
+  { slug: 'syllabus', title: 'Syllabus', shortTitle: 'Syllabus', route: '/syllabus', headerBg: 'linear-gradient(180deg, #b45309 0%, #92400e 100%)' }
+];
+
+async function getHomeSarkariSidebarData(): Promise<HomeSarkariCategoryData[]> {
+  try {
+    const [settings, countMap, ...lists] = await Promise.all([
+      getSarkariSettings(),
+      fetchAllSarkariCategoryCounts(),
+      ...HOME_SARKARI_DEFS.map((d) => fetchCategorySarkariPosts(d.slug, 12, 0, ''))
+    ]);
+    const hiddenSet = getHiddenCategoriesSet(settings, countMap);
+    return HOME_SARKARI_DEFS
+      .map((def, idx) => ({
+        ...def,
+        count: Number(countMap[def.slug] || 0),
+        posts: lists[idx] || []
+      }))
+      .filter((item) => !hiddenSet.has(item.slug));
+  } catch {
+    return HOME_SARKARI_DEFS.map((def) => ({
+      ...def,
+      count: 0,
+      posts: []
+    }));
+  }
+}
+
 export default async function HomePage() {
-  const exams = await getExams();
+  const [exams, homeSarkariData] = await Promise.all([
+    getExams(),
+    getHomeSarkariSidebarData()
+  ]);
 
   const CalculatorIcon = () => (
     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -181,8 +223,9 @@ export default async function HomePage() {
                 )}
               </div>
 
-              {/* Home Side Ads Column (Positioned exactly where blogs used to show) */}
+              {/* Right Sidebar Column (Positioned exactly where blogs used to show: Sarkari Categories + AdSense) */}
               <div className="home-side-ads-col" id="home-side-ads">
+                <HomeSarkariSidebar categoriesData={homeSarkariData} />
                 <div className="home-ads-sticky-container">
                   {/* Google AdSense Manual Responsive Display Unit */}
                   <AdBanner slotId={ADSENSE_CONFIG.SLOTS.HOMEPAGE_BANNER} />

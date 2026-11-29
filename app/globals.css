@@ -6871,3 +6871,257 @@ body:has(.gez-admin-root) {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* ==========================================================================
+   HOMEPAGE RIGHT SIDEBAR: SARKARI CATEGORIES WIDGET (.sarkari-home-sidebar)
+   ========================================================================== */
+.sarkari-home-sidebar {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.shs-header-card {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.shs-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.shs-main-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.shs-main-sub {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.shs-hub-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #ab183d;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.shs-hub-btn:hover {
+  background: #ab183d;
+  color: #ffffff;
+}
+
+.shs-tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.shs-tab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.shs-tab-pill:hover {
+  border-color: #ab183d;
+  color: #ab183d;
+  background: #fff1f2;
+}
+
+.shs-tab-pill.active {
+  background: #ab183d;
+  border-color: #ab183d;
+  color: #ffffff;
+}
+
+.shs-tab-cnt {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  background: rgba(15, 23, 42, 0.1);
+}
+
+.shs-tab-pill.active .shs-tab-cnt {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.shs-boxes-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.shs-cat-box {
+  background: #ffffff;
+  border: 2px solid #d2691e;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.shs-cat-box-head {
+  padding: 9px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.shs-cat-box-title {
+  color: #ffffff !important;
+  font-size: 0.94rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.shs-cat-box-title:hover {
+  text-decoration: underline;
+}
+
+.shs-cat-box-more {
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.shs-cat-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 12px;
+}
+
+.shs-cat-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 7px 4px;
+  border-bottom: 1px dashed #e2e8f0;
+  border-radius: 4px;
+}
+
+.shs-cat-item:last-child {
+  border-bottom: none;
+}
+
+.shs-cat-item:hover {
+  background: #fffbeb;
+}
+
+.shs-chevron {
+  color: #ab183d;
+  font-weight: 900;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  flex-shrink: 0;
+}
+
+.shs-item-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.shs-item-link {
+  color: #0c1cae;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.shs-item-link:hover {
+  color: #ab183d;
+  text-decoration: underline;
+}
+
+.shs-lastdate-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.shs-cat-empty {
+  padding: 10px 4px;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.shs-cat-empty a {
+  color: #ab183d;
+  font-weight: 700;
+}
+
+.shs-cat-foot {
+  padding: 7px 12px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  text-align: right;
+}
+
+.shs-cat-foot a {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #0c1cae;
+  text-decoration: none;
+}
+
+.shs-cat-foot a:hover {
+  color: #ab183d;
+  text-decoration: underline;
+}
+
+@media (max-width: 899px) {
+  .home-side-ads-col {
+    max-width: 100%;
+    align-items: stretch;
+  }
+}
