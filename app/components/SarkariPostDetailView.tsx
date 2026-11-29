@@ -562,12 +562,13 @@ export default function SarkariPostDetailView({
 
       {isBlogMode ? (
         <main className="gez-blog-page-main">
+          <SarkariSubheader settings={settings} badges={badges} showBadges={true} showSearch={false} />
           <div className="gez-blog-main-container">
             <div className="gez-blog-layout">
               <div className="gez-blog-content-area">
                 <article className="gez-article-wrap">
                   <div className="detail-breadcrumb" style={{ marginBottom: '12px' }}>
-                    <Link href="/">Home</Link> »{' '}
+                    <Link href="/sarkari">Home</Link> »{' '}
                     <Link href={catMeta.route}>{catMeta.name}</Link> »{' '}
                     <span>{post.title}</span>
                   </div>
@@ -736,10 +737,10 @@ export default function SarkariPostDetailView({
         </main>
       ) : (
         <main className="container detail-page-container">
-          <SarkariSubheader settings={settings} badges={badges} showBadges={false} showSearch={false} />
+          <SarkariSubheader settings={settings} badges={badges} showBadges={true} showSearch={false} />
           <article className="post-detail-wrapper">
             <div className="detail-breadcrumb">
-              <Link href="/">Home</Link> »{' '}
+              <Link href="/sarkari">Home</Link> »{' '}
               <Link href={catMeta.route}>{catMeta.name}</Link> »{' '}
               <span>{post.title}</span>
             </div>

@@ -36,6 +36,56 @@ export default function SarkariHomeHubView({
   hiddenCategories
 }: Props) {
   const visibleBoxes = BOX_ORDER.filter((b) => !hiddenCategories.has(b.slug));
+  const siteTitle = (settings.site_title || 'CBT RANK').trim();
+  const rawDomain = (settings.site_domain || 'https://cbtrank.com').trim();
+  const displayDomain = rawDomain.replace(/^https?:\/\//i, '').replace(/\/.*$/, '') || 'cbtrank.com';
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: `What is ${siteTitle} (${displayDomain}) Job Updates and what information is provided?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `${siteTitle} provides fast updates for Central and State Government Jobs, Online Application Forms, Exam Dates, Admit Cards, Official Answer Keys, Syllabus, and Exam Results alongside live CBT rank calculation.`
+        }
+      },
+      {
+        '@type': 'Question',
+        name: `Are all government job alerts and services on ${siteTitle} free?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes, 100% free. We never charge candidates any registration fees, subscription costs, or guidance charges. All notification briefs, syllabus outlines, and direct official links are free for all aspirants.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'How are recruitment notifications verified on this website?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Our editorial team cross-checks circulars directly with official government employment gazettes and statutory commission portals (SSC, UPSC, RRB, State PSCs, NTA). Every post includes direct official portal links.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'How do I apply online for the latest government vacancies?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Click on the notification of your interest in the Latest Jobs box, verify eligibility, age limit, and last date, then use the Apply Online link in the Important Links section at the bottom to visit the official portal.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'How can I download Admit Cards and check Examination Results?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Open the Admit Card or Result category on our portal, click your exam notification, and follow the active official server link with your registration or roll number.'
+        }
+      }
+    ]
+  };
 
   return (
     <div className="gez-portal-root">
@@ -88,6 +138,96 @@ export default function SarkariHomeHubView({
             })}
           </section>
         )}
+
+        {/* GovtExamZone Authentic Homepage FAQ Section with Schema.org FAQPage */}
+        <section className="homepage-faq-section" style={{ margin: '25px 0 10px 0' }}>
+          <div
+            className="sarkari-box"
+            style={{
+              background: '#ffffff',
+              border: '1px solid #cbd5e1',
+              borderRadius: '4px',
+              overflow: 'hidden',
+              boxShadow: '0 1px 3px rgba(0,0,0,0.06)'
+            }}
+          >
+            <div
+              className="sarkari-box-header"
+              style={{
+                textAlign: 'left',
+                padding: '12px 18px',
+                fontSize: '15px',
+                fontWeight: 700,
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '8px'
+              }}
+            >
+              <span>❓ Frequently Asked Questions (FAQ) - {siteTitle}</span>
+              <Link
+                href="/latest-jobs"
+                style={{ fontSize: '12.5px', color: '#fff', textDecoration: 'underline', fontWeight: 'normal' }}
+              >
+                Browse Latest Jobs →
+              </Link>
+            </div>
+
+            <div style={{ padding: '16px 18px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <details style={{ border: '1px solid #e2e8f0', borderRadius: '5px', background: '#f8fafc', overflow: 'hidden' }}>
+                  <summary style={{ fontWeight: 700, color: '#0f172a', padding: '11px 14px', cursor: 'pointer', userSelect: 'none', background: '#f1f5f9', fontSize: '14px' }}>
+                    Q1: What is {siteTitle} ({displayDomain}) Job Updates and what information is provided?
+                  </summary>
+                  <div style={{ padding: '12px 14px', color: '#334155', fontSize: '13.5px', lineHeight: 1.6, background: '#ffffff', borderTop: '1px solid #e2e8f0' }}>
+                    {siteTitle} is an independent educational news and candidate notification portal. We provide fast live updates for Central and State Government Jobs (Sarkari Naukri), Online Application Forms, Exam Dates, Admit Cards, Official Answer Keys, Syllabus, and Results across UPSC, SSC, Railways, State Police, Banking, and Teaching exams.
+                  </div>
+                </details>
+
+                <details style={{ border: '1px solid #e2e8f0', borderRadius: '5px', background: '#f8fafc', overflow: 'hidden' }}>
+                  <summary style={{ fontWeight: 700, color: '#0f172a', padding: '11px 14px', cursor: 'pointer', userSelect: 'none', background: '#f1f5f9', fontSize: '14px' }}>
+                    Q2: Are all government job alerts and services on {siteTitle} free?
+                  </summary>
+                  <div style={{ padding: '12px 14px', color: '#334155', fontSize: '13.5px', lineHeight: 1.6, background: '#ffffff', borderTop: '1px solid #e2e8f0' }}>
+                    Yes, 100% free. We never charge candidates any registration fees, subscription costs, or guidance charges. All notification briefs, syllabus documents, cutoff tools, and direct official links are completely free for all aspirants.
+                  </div>
+                </details>
+
+                <details style={{ border: '1px solid #e2e8f0', borderRadius: '5px', background: '#f8fafc', overflow: 'hidden' }}>
+                  <summary style={{ fontWeight: 700, color: '#0f172a', padding: '11px 14px', cursor: 'pointer', userSelect: 'none', background: '#f1f5f9', fontSize: '14px' }}>
+                    Q3: How are recruitment notifications verified on this website?
+                  </summary>
+                  <div style={{ padding: '12px 14px', color: '#334155', fontSize: '13.5px', lineHeight: 1.6, background: '#ffffff', borderTop: '1px solid #e2e8f0' }}>
+                    Our editorial desk cross-checks circulars directly with official government employment gazettes and statutory commission portals (SSC, UPSC, RRB, State PSCs, NTA). Every post includes direct links to the official PDF notification for complete transparency.
+                  </div>
+                </details>
+
+                <details style={{ border: '1px solid #e2e8f0', borderRadius: '5px', background: '#f8fafc', overflow: 'hidden' }}>
+                  <summary style={{ fontWeight: 700, color: '#0f172a', padding: '11px 14px', cursor: 'pointer', userSelect: 'none', background: '#f1f5f9', fontSize: '14px' }}>
+                    Q4: How do I apply online for the latest government vacancies?
+                  </summary>
+                  <div style={{ padding: '12px 14px', color: '#334155', fontSize: '13.5px', lineHeight: 1.6, background: '#ffffff', borderTop: '1px solid #e2e8f0' }}>
+                    Click on the notification of your interest in the &ldquo;Latest Jobs&rdquo; box. Review the eligibility requirements, age limit, and last dates. In the &ldquo;Important Links&rdquo; section at the bottom, click &ldquo;Apply Online&rdquo; to navigate securely to the official department application portal.
+                  </div>
+                </details>
+
+                <details style={{ border: '1px solid #e2e8f0', borderRadius: '5px', background: '#f8fafc', overflow: 'hidden' }}>
+                  <summary style={{ fontWeight: 700, color: '#0f172a', padding: '11px 14px', cursor: 'pointer', userSelect: 'none', background: '#f1f5f9', fontSize: '14px' }}>
+                    Q5: How can I download Admit Cards and check Examination Results?
+                  </summary>
+                  <div style={{ padding: '12px 14px', color: '#334155', fontSize: '13.5px', lineHeight: 1.6, background: '#ffffff', borderTop: '1px solid #e2e8f0' }}>
+                    Visit the &ldquo;Admit Card&rdquo; or &ldquo;Result&rdquo; category on our portal. Click on your exam name and select the active download link. Enter your Registration Number or Roll Number and Date of Birth to access your hall ticket or scorecard on the official website.
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          />
+        </section>
       </main>
       <SarkariPortalFooter settings={settings} />
     </div>

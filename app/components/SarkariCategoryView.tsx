@@ -1,7 +1,5 @@
 import Link from 'next/link';
 import {
-  SARKARI_CATEGORIES,
-  SARKARI_CATEGORY_KEYS,
   SarkariBadge,
   SarkariCategoryMeta,
   SarkariPost
@@ -48,44 +46,20 @@ export default function SarkariCategoryView({
     <div className="gez-portal-root">
       <SarkariPortalHeader settings={settings} currentPath={categoryMeta.route} searchQuery={searchQuery} />
 
-      {/* Compact Category Sub-Header */}
+      {/* GovtExamZone Sub-Header (Notice Bar + 8 Highlight Badges) */}
       <SarkariSubheader
         settings={settings}
         badges={badges}
         searchQuery={searchQuery}
-        showBadges={false}
+        showBadges={true}
         showSearch={false}
       />
 
       <main className="container">
-        {/* Category Quick Bar */}
-        <div className="gez-cat-strip">
-          <Link href="/sarkari" prefetch={true} className="gez-cat-strip-link">
-            🏠 Sarkari Hub
-          </Link>
-          {SARKARI_CATEGORY_KEYS.map((key) => {
-            const cat = SARKARI_CATEGORIES[key];
-            return (
-              <Link
-                key={key}
-                href={cat.route}
-                prefetch={true}
-                className={`gez-cat-strip-link${key === categoryMeta.slug ? ' active' : ''}`}
-              >
-                {cat.shortLabel}
-              </Link>
-            );
-          })}
-        </div>
-
         {/* Breadcrumb */}
         <div style={{ fontSize: '13px', margin: '10px 0 12px 2px', color: '#666' }}>
-          <Link href="/" style={{ color: 'var(--primary-red)', fontWeight: 'bold', textDecoration: 'none' }}>
+          <Link href="/sarkari" style={{ color: 'var(--primary-red)', fontWeight: 'bold', textDecoration: 'none' }}>
             🏠 Home
-          </Link>
-          <span style={{ margin: '0 6px', color: '#999' }}>»</span>
-          <Link href="/sarkari" style={{ color: '#475569', fontWeight: 600, textDecoration: 'none' }}>
-            Sarkari Portal
           </Link>
           <span style={{ margin: '0 6px', color: '#999' }}>»</span>
           <span style={{ color: '#333', fontWeight: 600 }}>{categoryMeta.name}</span>
@@ -93,7 +67,7 @@ export default function SarkariCategoryView({
 
         <div className="sarkari-box" style={{ marginBottom: '30px' }}>
           <h1 className="sarkari-box-header" style={{ margin: 0, fontSize: '16px', lineHeight: 1.3 }}>
-            {categoryMeta.name} - CBTRank 2026
+            {categoryMeta.name} - {(settings.site_title || 'CBT RANK').trim()} {new Date().getFullYear()}
           </h1>
 
           {/* Category Overview + Search Filter */}

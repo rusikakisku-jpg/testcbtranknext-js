@@ -37,23 +37,52 @@ export default async function SearchPage({
         settings={settings}
         badges={badges}
         searchQuery={query}
-        showSearch={true}
-        showBadges={false}
+        showSearch={false}
+        showBadges={true}
       />
 
       <main className="container">
         <div className="gez-breadcrumb-row">
-          <Link href="/">🏠 Home</Link>
+          <Link href="/sarkari">🏠 Home</Link>
           <span>»</span>
-          <Link href="/sarkari">Sarkari Portal</Link>
-          <span>»</span>
-          <span>Search{query ? `: "${query}"` : ''}</span>
+          <span>Search Results</span>
         </div>
 
         <div className="sarkari-box" style={{ marginBottom: '30px' }}>
           <h1 className="sarkari-box-header" style={{ margin: 0, fontSize: '16px', lineHeight: 1.3 }}>
-            {query ? `Search Results for "${query}" (${posts.length})` : 'Search Government Jobs, Admit Cards & Results'}
+            Search Results {query ? `: "${query}"` : ''}
           </h1>
+
+          <div
+            style={{
+              padding: '12px 18px',
+              background: '#fafafa',
+              borderBottom: '1px solid #ddd',
+              fontSize: '13.5px',
+              color: '#555',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '8px'
+            }}
+          >
+            <div>
+              Search Query: <b>{query || 'All'}</b>
+            </div>
+            <div
+              style={{
+                fontWeight: 'bold',
+                color: 'var(--primary-red)',
+                fontSize: '13px',
+                background: '#ffebee',
+                padding: '2px 8px',
+                borderRadius: '4px'
+              }}
+            >
+              Found: {posts.length} Results
+            </div>
+          </div>
 
           <ul className="sarkari-box-list">
             {posts.length > 0 ? (

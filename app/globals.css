@@ -6197,7 +6197,7 @@ footer {
 .gez-blog-sidebar { display: flex; flex-direction: column; gap: 20px; }
 
 @media only screen and (min-width: 960px) {
-  .gez-blog-sidebar { position: sticky; top: 84px; align-self: start; }
+  .gez-blog-sidebar { position: sticky; top: 148px; align-self: start; }
 }
 
 .gez-widget {
@@ -7117,7 +7117,7 @@ body:has(.gez-portal-root) {
 
 .gez-site-header {
   background-color: #ab183d;
-  padding: 12px 0;
+  padding: 15px 0;
   border-bottom: 3px solid #6b0c24;
 }
 
@@ -7155,11 +7155,11 @@ body:has(.gez-portal-root) {
 }
 
 .gez-header-title {
-  font-size: 36px;
+  font-size: 42px;
   font-weight: 900;
-  letter-spacing: 0.8px;
+  letter-spacing: 1px;
   line-height: 1.1;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.35);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
 }
 
 .gez-header-title a {
@@ -7168,12 +7168,12 @@ body:has(.gez-portal-root) {
 }
 
 .gez-header-subtitle {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: 1.2px;
-  margin-top: 4px;
+  letter-spacing: 1.4px;
+  margin-top: 5px;
   color: #fff9d6;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.45);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 .gez-main-nav {
