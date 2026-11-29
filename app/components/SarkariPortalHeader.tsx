@@ -17,7 +17,8 @@ const NAV_ITEMS = [
   { href: '/admit-card', label: 'Admit Card', icon: '🎫' },
   { href: '/answer-key', label: 'Answer Key', icon: '🔑' },
   { href: '/syllabus', label: 'Syllabus', icon: '📚' },
-  { href: '/', label: 'CBTRank Tool', icon: '🧮' }
+  { href: '/answerkey', label: 'Answerkey Calculator', icon: '🧮' },
+  { href: '/typing', label: 'Typing', icon: '⌨️' }
 ];
 
 export default function SarkariPortalHeader({
@@ -34,7 +35,6 @@ export default function SarkariPortalHeader({
   const headerSubtitle = (
     settings.header_subtitle || 'WWW.CBTRANK.COM — LATEST GOVT JOBS, ADMIT CARD & RESULTS'
   ).trim();
-  const logoUrl = (settings.site_logo || 'https://upload.cbtrank.com/logo.png').trim();
 
   const isNavItemActive = (href: string) => {
     if (href === '/') return false;
@@ -48,11 +48,6 @@ export default function SarkariPortalHeader({
       <header className="gez-site-header">
         <div className="container">
           <div className="gez-header-inner">
-            {logoUrl && (
-              <Link href="/sarkari" prefetch={true} className="gez-header-logo" title={`${siteTitle} Job Updates`}>
-                <img src={logoUrl} alt={`${siteTitle} Logo`} width={82} height={82} />
-              </Link>
-            )}
             <div className="gez-header-text">
               <div className="gez-header-title">
                 <Link href="/sarkari" prefetch={true}>

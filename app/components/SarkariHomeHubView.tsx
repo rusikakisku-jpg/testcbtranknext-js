@@ -48,8 +48,8 @@ export default function SarkariHomeHubView({
         settings={settings}
         badges={badges}
         marquees={marquees}
-        showMarquees={true}
-        showSearch={true}
+        showMarquees={false}
+        showSearch={false}
         showBadges={true}
       />
 

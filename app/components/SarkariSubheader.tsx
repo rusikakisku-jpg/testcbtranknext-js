@@ -9,6 +9,7 @@ interface Props {
   showMarquees?: boolean;
   showBadges?: boolean;
   showSearch?: boolean;
+  showSocial?: boolean;
 }
 
 export default function SarkariSubheader({
@@ -18,7 +19,8 @@ export default function SarkariSubheader({
   searchQuery = '',
   showMarquees = false,
   showBadges = true,
-  showSearch = false
+  showSearch = false,
+  showSocial = false
 }: Props) {
   const tgUrl = settings.telegram_url || 'https://t.me/cbtrank';
   const waUrl = settings.whatsapp_url || '';
@@ -87,18 +89,20 @@ export default function SarkariSubheader({
               <button type="submit">🔍 Search</button>
             </form>
           </div>
-          <div className="social-bar">
-            {tgUrl && (
-              <a href={tgUrl} target="_blank" rel="noopener noreferrer" className="social-btn telegram">
-                ✈️ Join Telegram Channel
-              </a>
-            )}
-            {waUrl && (
-              <a href={waUrl} target="_blank" rel="noopener noreferrer" className="social-btn whatsapp">
-                💬 Join WhatsApp Channel
-              </a>
-            )}
-          </div>
+          {showSocial && (
+            <div className="social-bar">
+              {tgUrl && (
+                <a href={tgUrl} target="_blank" rel="noopener noreferrer" className="social-btn telegram">
+                  ✈️ Join Telegram Channel
+                </a>
+              )}
+              {waUrl && (
+                <a href={waUrl} target="_blank" rel="noopener noreferrer" className="social-btn whatsapp">
+                  💬 Join WhatsApp Channel
+                </a>
+              )}
+            </div>
+          )}
         </>
       )}
 
