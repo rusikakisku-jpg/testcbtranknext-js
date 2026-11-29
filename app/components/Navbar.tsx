@@ -3,13 +3,18 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
+import { isSarkariPortalRoute } from '../lib/sarkariRoutes';
 
 export default function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
-  // Use dedicated TypingNavbar when on /typing, and AdminConsoleShell when on /admin
-  if (pathname?.startsWith('/typing') || pathname?.startsWith('/admin')) {
+  // Use dedicated TypingNavbar on /typing, AdminConsoleShell on /admin, and SarkariPortalHeader on job portal routes
+  if (
+    pathname?.startsWith('/typing') ||
+    pathname?.startsWith('/admin') ||
+    isSarkariPortalRoute(pathname)
+  ) {
     return null;
   }
 

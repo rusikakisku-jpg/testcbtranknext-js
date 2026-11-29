@@ -4,13 +4,18 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AdBanner } from './GoogleAdSense';
 import { ADSENSE_CONFIG } from '../config/adsense';
+import { isSarkariPortalRoute } from '../lib/sarkariRoutes';
 
 export default function Footer() {
   const pathname = usePathname();
   const year = new Date().getFullYear();
 
-  // Hide main footer on /typing (it has its own dedicated TypingFooter) and /admin
-  if (pathname?.startsWith('/typing') || pathname?.startsWith('/admin')) {
+  // Hide main footer on /typing, /admin, and Sarkari portal routes (they render SarkariPortalFooter)
+  if (
+    pathname?.startsWith('/typing') ||
+    pathname?.startsWith('/admin') ||
+    isSarkariPortalRoute(pathname)
+  ) {
     return null;
   }
 

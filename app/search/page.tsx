@@ -2,6 +2,8 @@ export const runtime = 'edge';
 
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import SarkariPortalFooter from '../components/SarkariPortalFooter';
+import SarkariPortalHeader from '../components/SarkariPortalHeader';
 import SarkariSubheader from '../components/SarkariSubheader';
 import { SARKARI_CATEGORIES } from '../lib/sarkariConstants';
 import {
@@ -30,6 +32,7 @@ export default async function SearchPage({
 
   return (
     <div className="gez-portal-root">
+      <SarkariPortalHeader settings={settings} currentPath="/search" searchQuery={query} />
       <SarkariSubheader
         settings={settings}
         badges={badges}
@@ -85,6 +88,7 @@ export default async function SearchPage({
           </ul>
         </div>
       </main>
+      <SarkariPortalFooter settings={settings} />
     </div>
   );
 }

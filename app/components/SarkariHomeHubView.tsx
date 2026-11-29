@@ -5,6 +5,8 @@ import {
   SarkariMarquee,
   SarkariPost
 } from '../lib/sarkariConstants';
+import SarkariPortalFooter from './SarkariPortalFooter';
+import SarkariPortalHeader from './SarkariPortalHeader';
 import SarkariSubheader from './SarkariSubheader';
 
 interface Props {
@@ -37,28 +39,10 @@ export default function SarkariHomeHubView({
 
   return (
     <div className="gez-portal-root">
-      {/* GovtExamZone Authentic Crimson Header Strip */}
-      <div className="gez-portal-banner">
-        <div className="container">
-          <div className="gez-portal-banner-inner">
-            <h1 className="gez-portal-banner-title">
-              {(settings.site_title || 'CBT RANK').toUpperCase()} — SARKARI EXAM PORTAL
-            </h1>
-            <div className="gez-portal-banner-sub">
-              {settings.header_subtitle || 'LATEST GOVT JOBS, ADMIT CARD, RESULTS, ANSWER KEY & SYLLABUS'}
-            </div>
-          </div>
-          <nav className="gez-portal-subnav" aria-label="Sarkari Categories">
-            <Link href="/">CBTRank Home</Link>
-            <Link href="/latest-jobs">Latest Jobs</Link>
-            <Link href="/admit-card">Admit Card</Link>
-            <Link href="/results">Results</Link>
-            <Link href="/answer-key">Answer Key</Link>
-            <Link href="/syllabus">Syllabus</Link>
-            <Link href="/answerkey">Rank Calculator</Link>
-          </nav>
-        </div>
-      </div>
+      <SarkariPortalHeader settings={settings} currentPath="/sarkari" />
+      <h1 className="gez-sr-only">
+        {(settings.site_title || 'CBT RANK').toUpperCase()} — Latest Govt Jobs, Admit Card, Results, Answer Key &amp; Syllabus
+      </h1>
 
       <SarkariSubheader
         settings={settings}
@@ -105,6 +89,7 @@ export default function SarkariHomeHubView({
           </section>
         )}
       </main>
+      <SarkariPortalFooter settings={settings} />
     </div>
   );
 }

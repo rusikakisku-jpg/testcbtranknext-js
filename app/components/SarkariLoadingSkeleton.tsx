@@ -1,6 +1,9 @@
+import SarkariPortalHeader from './SarkariPortalHeader';
+
 export default function SarkariLoadingSkeleton() {
   return (
     <div className="gez-portal-root" aria-busy="true" aria-label="Loading updates">
+      <SarkariPortalHeader currentPath="" />
       <main className="container" style={{ paddingTop: '18px', paddingBottom: '36px' }}>
         <div className="gez-cat-strip" style={{ opacity: 0.75 }}>
           <span className="gez-cat-strip-link">Loading...</span>

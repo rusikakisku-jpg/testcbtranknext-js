@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useState, useEffect } from 'react';
+import { isSarkariPortalRoute } from '../lib/sarkariRoutes';
 
 export default function BottomNav() {
   const pathname = usePathname();
@@ -32,7 +33,8 @@ export default function BottomNav() {
   if (
     pathname?.startsWith('/review-answerkey') ||
     pathname?.startsWith('/typing') ||
-    pathname?.startsWith('/admin')
+    pathname?.startsWith('/admin') ||
+    isSarkariPortalRoute(pathname)
   ) {
     return null;
   }

@@ -15,6 +15,8 @@ import {
   safeJsonParse
 } from '../lib/sarkariConstants';
 import DraftPublishButton from './DraftPublishButton';
+import SarkariPortalFooter from './SarkariPortalFooter';
+import SarkariPortalHeader from './SarkariPortalHeader';
 import SarkariPostViewTracker from './SarkariPostViewTracker';
 import SarkariSubheader from './SarkariSubheader';
 
@@ -513,6 +515,7 @@ export default function SarkariPostDetailView({
 
   return (
     <div className="gez-portal-root">
+      <SarkariPortalHeader settings={settings} currentPath={`/post/${post.slug}`} />
       {!isDraftPreview && post.id > 0 && <SarkariPostViewTracker postId={post.id} />}
 
       {isDraftPreview && (
@@ -784,6 +787,7 @@ export default function SarkariPostDetailView({
           </article>
         </main>
       )}
+      <SarkariPortalFooter settings={settings} />
     </div>
   );
 }

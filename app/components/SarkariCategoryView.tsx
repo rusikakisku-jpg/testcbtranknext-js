@@ -6,6 +6,8 @@ import {
   SarkariCategoryMeta,
   SarkariPost
 } from '../lib/sarkariConstants';
+import SarkariPortalFooter from './SarkariPortalFooter';
+import SarkariPortalHeader from './SarkariPortalHeader';
 import SarkariSubheader from './SarkariSubheader';
 
 interface Props {
@@ -44,6 +46,8 @@ export default function SarkariCategoryView({
 
   return (
     <div className="gez-portal-root">
+      <SarkariPortalHeader settings={settings} currentPath={categoryMeta.route} searchQuery={searchQuery} />
+
       {/* Compact Category Sub-Header */}
       <SarkariSubheader
         settings={settings}
@@ -238,6 +242,7 @@ export default function SarkariCategoryView({
           )}
         </div>
       </main>
+      <SarkariPortalFooter settings={settings} />
     </div>
   );
 }
