@@ -1,4 +1,5 @@
 export const runtime = 'edge';
+export const revalidate = 30;
 
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';

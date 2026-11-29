@@ -41,8 +41,8 @@ export async function GET() {
   }
   const [dbStatus, settings, categoryCountMap] = await Promise.all([
     getD1ConnectionStatus(),
-    getSarkariSettings(),
-    fetchAllSarkariCategoryCounts()
+    getSarkariSettings({ fresh: true }),
+    fetchAllSarkariCategoryCounts({ fresh: true })
   ]);
   return NextResponse.json(
     { dbStatus, settings, categoryCountMap },

@@ -56,7 +56,7 @@ export default function SarkariCategoryView({
       <main className="container">
         {/* Category Quick Bar */}
         <div className="gez-cat-strip">
-          <Link href="/sarkari" className="gez-cat-strip-link">
+          <Link href="/sarkari" prefetch={true} className="gez-cat-strip-link">
             🏠 Sarkari Hub
           </Link>
           {SARKARI_CATEGORY_KEYS.map((key) => {
@@ -65,6 +65,7 @@ export default function SarkariCategoryView({
               <Link
                 key={key}
                 href={cat.route}
+                prefetch={true}
                 className={`gez-cat-strip-link${key === categoryMeta.slug ? ' active' : ''}`}
               >
                 {cat.shortLabel}

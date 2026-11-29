@@ -19,6 +19,7 @@ interface D1PreparedStatementLike {
 
 interface D1BindingLike {
   prepare: (sql: string) => D1PreparedStatementLike;
+  batch?: (statements: D1PreparedStatementLike[]) => Promise<unknown[]>;
 }
 
 export interface D1ConnectionStatus {
@@ -29,6 +30,28 @@ export interface D1ConnectionStatus {
 }
 
 let schemaInitialized = false;
+let schemaInitPromise: Promise<boolean> | null = null;
+
+const READ_CACHE_TTL_MS = 15_000;
+const SUMMARY_POST_COLUMNS =
+  'p.id, p.slug, p.category, p.department, p.post_date, p.last_date, p.short_desc, p.total_vacancy, p.views, p.is_featured, p.status, p.author_id, p.created_at, p.updated_at';
+
+interface CacheEntry<T> {
+  value: T;
+  expiresAt: number;
+}
+
+let settingsCache: CacheEntry<Record<string, string>> | null = null;
+let badgesCache: CacheEntry<SarkariBadge[]> | null = null;
+let marqueesCache: CacheEntry<SarkariMarquee[]> | null = null;
+let categoryCountsCache: CacheEntry<Record<string, number>> | null = null;
+
+export function invalidateSarkariReadCache(): void {
+  settingsCache = null;
+  badgesCache = null;
+  marqueesCache = null;
+  categoryCountsCache = null;
+}
 
 function getNativeD1(): D1BindingLike | null {
   try {
@@ -148,14 +171,21 @@ export async function dbFirst<T = Record<string, unknown>>(sql: string, params: 
 }
 
 export async function dbRun(sql: string, params: unknown[] = []): Promise<{ lastRowId?: number }> {
+  const shouldInvalidate =
+    schemaInitialized &&
+    !/sarkari_post_daily_views/i.test(sql) &&
+    !/SET\s+views\s*=/i.test(sql);
+
   const nativeDb = getNativeD1();
   if (nativeDb) {
     const stmt = params.length > 0 ? nativeDb.prepare(sql).bind(...params) : nativeDb.prepare(sql);
     const out = await stmt.run();
+    if (shouldInvalidate) invalidateSarkariReadCache();
     return { lastRowId: out?.meta?.last_row_id };
   }
   const rest = await queryRestD1(sql, params);
   if (!rest.success) throw new Error(rest.error || 'Database write failed');
+  if (shouldInvalidate) invalidateSarkariReadCache();
   return { lastRowId: rest.lastRowId };
 }
 
@@ -267,13 +297,31 @@ const DEFAULT_MARQUEES = [
   { title: 'Check Your CBT Exam Marks, Normalized Score & Live Shift Rank Instantly', url: '/answerkey', order: 2 }
 ];
 
-export async function ensureSarkariSchema(): Promise<boolean> {
-  if (schemaInitialized) return true;
-  if (!getNativeD1() && !getRestConfig()) return false;
+async function runEnsureSarkariSchema(): Promise<boolean> {
+  const nativeDb = getNativeD1();
+  if (!nativeDb && !getRestConfig()) return false;
 
   try {
-    for (const stmt of SCHEMA_STATEMENTS) {
-      await dbRun(stmt);
+    // Fast-path: 1 lightweight read query when schema is already present
+    const tableCheck = await dbFirst<{ cnt: number }>(
+      `SELECT COUNT(*) AS cnt FROM sqlite_master
+       WHERE type = 'table' AND name IN (
+         'sarkari_posts','sarkari_post_categories','sarkari_authors',
+         'sarkari_settings','sarkari_badges','sarkari_marquees',
+         'sarkari_uploads','sarkari_post_daily_views'
+       )`
+    );
+    if (Number(tableCheck?.cnt || 0) === 8) {
+      schemaInitialized = true;
+      return true;
+    }
+
+    if (nativeDb && typeof nativeDb.batch === 'function') {
+      await nativeDb.batch(SCHEMA_STATEMENTS.map((stmt) => nativeDb.prepare(stmt)));
+    } else {
+      for (const stmt of SCHEMA_STATEMENTS) {
+        await dbRun(stmt);
+      }
     }
 
     // Safe column migrations for older tables
@@ -332,7 +380,17 @@ export async function ensureSarkariSchema(): Promise<boolean> {
   }
 }
 
-export async function getSarkariSettings(): Promise<Record<string, string>> {
+export async function ensureSarkariSchema(): Promise<boolean> {
+  if (schemaInitialized) return true;
+  if (!schemaInitPromise) {
+    schemaInitPromise = runEnsureSarkariSchema().finally(() => {
+      schemaInitPromise = null;
+    });
+  }
+  return schemaInitPromise;
+}
+
+export async function getSarkariSettings(opts: { fresh?: boolean } = {}): Promise<Record<string, string>> {
   const defaults: Record<string, string> = {
     post_detail_layout: 'blog_2col',
     telegram_url: 'https://t.me/cbtrank',
@@ -358,6 +416,10 @@ export async function getSarkariSettings(): Promise<Record<string, string>> {
     google_site_verification: '',
     adsense_client_id: ''
   };
+  const now = Date.now();
+  if (!opts.fresh && settingsCache && settingsCache.expiresAt > now) {
+    return { ...settingsCache.value };
+  }
   try {
     const ok = await ensureSarkariSchema();
     if (!ok) return defaults;
@@ -365,6 +427,7 @@ export async function getSarkariSettings(): Promise<Record<string, string>> {
     for (const r of rows) {
       if (r?.key) defaults[r.key] = String(r.value ?? '');
     }
+    settingsCache = { value: { ...defaults }, expiresAt: now + READ_CACHE_TTL_MS };
   } catch {}
   return defaults;
 }
@@ -378,6 +441,7 @@ export async function saveSarkariSetting(key: string, value: string): Promise<vo
     'INSERT INTO sarkari_settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
     [key, value]
   );
+  invalidateSarkariReadCache();
 }
 
 export async function saveSarkariSettingsBatch(entries: Array<[string, string]>): Promise<void> {
@@ -402,6 +466,7 @@ export async function saveSarkariSettingsBatch(entries: Array<[string, string]>)
       params
     );
   }
+  invalidateSarkariReadCache();
 }
 
 export function getHiddenCategoriesSet(settings: Record<string, string>, countMap: Record<string, number>): Set<string> {
@@ -423,21 +488,33 @@ export function getHiddenCategoriesSet(settings: Record<string, string>, countMa
   return hiddenSet;
 }
 
-export async function fetchSarkariBadges(): Promise<SarkariBadge[]> {
+export async function fetchSarkariBadges(opts: { fresh?: boolean } = {}): Promise<SarkariBadge[]> {
+  const now = Date.now();
+  if (!opts.fresh && badgesCache && badgesCache.expiresAt > now) {
+    return badgesCache.value;
+  }
   try {
     const ok = await ensureSarkariSchema();
     if (!ok) return [];
-    return await dbAll<SarkariBadge>('SELECT * FROM sarkari_badges ORDER BY display_order ASC, id ASC');
+    const rows = await dbAll<SarkariBadge>('SELECT * FROM sarkari_badges ORDER BY display_order ASC, id ASC');
+    badgesCache = { value: rows, expiresAt: now + READ_CACHE_TTL_MS };
+    return rows;
   } catch {
     return [];
   }
 }
 
-export async function fetchSarkariMarquees(): Promise<SarkariMarquee[]> {
+export async function fetchSarkariMarquees(opts: { fresh?: boolean } = {}): Promise<SarkariMarquee[]> {
+  const now = Date.now();
+  if (!opts.fresh && marqueesCache && marqueesCache.expiresAt > now) {
+    return marqueesCache.value;
+  }
   try {
     const ok = await ensureSarkariSchema();
     if (!ok) return [];
-    return await dbAll<SarkariMarquee>('SELECT * FROM sarkari_marquees ORDER BY display_order ASC, id ASC');
+    const rows = await dbAll<SarkariMarquee>('SELECT * FROM sarkari_marquees ORDER BY display_order ASC, id ASC');
+    marqueesCache = { value: rows, expiresAt: now + READ_CACHE_TTL_MS };
+    return rows;
   } catch {
     return [];
   }
@@ -588,6 +665,7 @@ export async function syncSarkariPostCategories(opts: {
       );
     }
   }
+  invalidateSarkariReadCache();
 }
 
 export async function fetchCategorySarkariPosts(
@@ -603,7 +681,7 @@ export async function fetchCategorySarkariPosts(
     if (cleanSearch) {
       const term = `%${cleanSearch}%`;
       return await dbAll<SarkariPost>(
-        `SELECT p.*, COALESCE(NULLIF(pc.display_title, ''), p.title) AS title, pc.bumped_at
+        `SELECT ${SUMMARY_POST_COLUMNS}, COALESCE(NULLIF(pc.display_title, ''), p.title) AS title, pc.bumped_at
          FROM sarkari_post_categories pc
          INNER JOIN sarkari_posts p ON p.id = pc.post_id
          WHERE pc.category = ? AND p.status = 'active'
@@ -614,7 +692,7 @@ export async function fetchCategorySarkariPosts(
       );
     }
     return await dbAll<SarkariPost>(
-      `SELECT p.*, COALESCE(NULLIF(pc.display_title, ''), p.title) AS title, pc.bumped_at
+      `SELECT ${SUMMARY_POST_COLUMNS}, COALESCE(NULLIF(pc.display_title, ''), p.title) AS title, pc.bumped_at
        FROM sarkari_post_categories pc
        INNER JOIN sarkari_posts p ON p.id = pc.post_id
        WHERE pc.category = ? AND p.status = 'active'
@@ -663,9 +741,9 @@ export async function searchActiveSarkariPosts(query: string, limit = 30, offset
     if (!ok) return [];
     const term = `%${query.trim()}%`;
     return await dbAll<SarkariPost>(
-      `SELECT * FROM sarkari_posts
-       WHERE status = 'active' AND (title LIKE ? OR department LIKE ? OR short_desc LIKE ?)
-       ORDER BY id DESC LIMIT ? OFFSET ?`,
+      `SELECT ${SUMMARY_POST_COLUMNS}, p.title FROM sarkari_posts p
+       WHERE p.status = 'active' AND (p.title LIKE ? OR p.department LIKE ? OR p.short_desc LIKE ?)
+       ORDER BY p.id DESC LIMIT ? OFFSET ?`,
       [term, term, term, limit, offset]
     );
   } catch {
@@ -710,7 +788,11 @@ export async function fetchPopularActiveSarkariPosts(excludeId = 0, limit = 5): 
   }
 }
 
-export async function fetchAllSarkariCategoryCounts(): Promise<Record<string, number>> {
+export async function fetchAllSarkariCategoryCounts(opts: { fresh?: boolean } = {}): Promise<Record<string, number>> {
+  const now = Date.now();
+  if (!opts.fresh && categoryCountsCache && categoryCountsCache.expiresAt > now) {
+    return { ...categoryCountsCache.value };
+  }
   const map: Record<string, number> = {};
   try {
     const ok = await ensureSarkariSchema();
@@ -725,6 +807,7 @@ export async function fetchAllSarkariCategoryCounts(): Promise<Record<string, nu
     for (const r of rows) {
       if (r?.category) map[r.category] = Number(r.count || 0);
     }
+    categoryCountsCache = { value: { ...map }, expiresAt: now + READ_CACHE_TTL_MS };
   } catch {}
   return map;
 }

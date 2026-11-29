@@ -1,4 +1,5 @@
 export const runtime = 'edge';
+export const revalidate = 30;
 
 import { buildCategoryMetadata, renderCategoryPage } from '../lib/sarkariPageHelper';
 

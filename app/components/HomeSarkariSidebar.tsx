@@ -83,7 +83,7 @@ export default function HomeSarkariSidebar({ categoriesData }: Props) {
             <h2 className="shs-v2-heading">Exam &amp; Job Updates</h2>
             <p className="shs-v2-sub">Admit Card, Jobs, Answer Key, Results &amp; Syllabus</p>
           </div>
-          <Link href="/sarkari" className="shs-v2-hub-link">
+          <Link href="/sarkari" prefetch={true} className="shs-v2-hub-link">
             <span>All Hub</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M7 17L17 7" />
@@ -95,6 +95,7 @@ export default function HomeSarkariSidebar({ categoriesData }: Props) {
         <nav className="shs-v2-bento-nav" aria-label="Open Update Category Pages">
           <Link
             href="/sarkari"
+            prefetch={true}
             className="shs-v2-tile is-active"
             style={{
               ['--tile-accent' as string]: '#0044cc',
@@ -113,6 +114,7 @@ export default function HomeSarkariSidebar({ categoriesData }: Props) {
               <Link
                 key={cat.slug}
                 href={cat.route}
+                prefetch={true}
                 className="shs-v2-tile"
                 style={{
                   ['--tile-accent' as string]: theme.accent,
