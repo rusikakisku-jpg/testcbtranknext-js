@@ -64,30 +64,23 @@ export default function Navbar() {
                 Blog
               </Link>
             </li>
-            <li className="nav-dropdown">
-              <button type="button" className="nav-dropdown-trigger">
-                Sarkari Alerts ▾
-              </button>
-              <div className="nav-dropdown-menu">
-                <Link href="/sarkari" className={isActive('/sarkari') ? 'active' : ''}>
-                  Sarkari Alerts Hub
-                </Link>
-                <Link href="/latest-jobs" className={isActive('/latest-jobs') ? 'active' : ''}>
-                  Latest Jobs
-                </Link>
-                <Link href="/admit-card" className={isActive('/admit-card') ? 'active' : ''}>
-                  Admit Card
-                </Link>
-                <Link href="/results" className={isActive('/results') ? 'active' : ''}>
-                  Results
-                </Link>
-                <Link href="/answer-key" className={isActive('/answer-key') ? 'active' : ''}>
-                  Answer Key
-                </Link>
-                <Link href="/syllabus" className={isActive('/syllabus') ? 'active' : ''}>
-                  Syllabus
-                </Link>
-              </div>
+            <li>
+              <Link
+                href="/sarkari"
+                prefetch={true}
+                className={
+                  isActive('/sarkari') ||
+                  isActive('/latest-jobs') ||
+                  isActive('/admit-card') ||
+                  isActive('/results') ||
+                  isActive('/answer-key') ||
+                  isActive('/syllabus')
+                    ? 'active'
+                    : ''
+                }
+              >
+                Latest Job Updates
+              </Link>
             </li>
           </ul>
         </nav>
@@ -155,10 +148,11 @@ export default function Navbar() {
         </Link>
         <Link
           href="/sarkari"
+          prefetch={true}
           className={isActive('/sarkari') ? 'active' : ''}
           onClick={() => setIsOpen(false)}
         >
-          Sarkari Hub
+          Latest Job Updates
         </Link>
         <Link
           href="/latest-jobs"
